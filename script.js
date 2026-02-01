@@ -47,6 +47,23 @@ for (let i = 1; i <= 14; i++) {
     calendar.appendChild(card);
 }
 
+function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+// Crea un corazón cada 500 milisegundos
+setInterval(crearCorazon, 500);
+
 function mostrarSorpresa(dia) {
     const data = sorpresas[dia];
     document.getElementById('modal-title').innerText = data.t;
@@ -77,19 +94,4 @@ document.querySelector('.close').onclick = () => {
 
 window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
 
-function crearCorazon() {
-    const heart = document.createElement('div');
-    heart.classList.add('heart');
-    heart.innerHTML = '❤️';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
-    heart.style.opacity = Math.random();
-    document.body.appendChild(heart);
 
-    setTimeout(() => {
-        heart.remove();
-    }, 5000);
-}
-
-// Crea un corazón cada 500 milisegundos
-setInterval(crearCorazon, 500);
