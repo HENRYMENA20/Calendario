@@ -68,5 +68,28 @@ function mostrarSorpresa(dia) {
     modal.style.display = "block";
 }
 
-document.querySelector('.close').onclick = () => modal.style.display = "none";
+document.querySelector('.close').onclick = () => {
+    modal.style.display = "none";
+    // Esto detiene el audio si se está reproduciendo
+    const audio = container.querySelector('audio');
+    if (audio) audio.pause();
+};
+
 window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+// Crea un corazón cada 500 milisegundos
+setInterval(crearCorazon, 500);
